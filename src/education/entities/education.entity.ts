@@ -8,6 +8,7 @@ import {
   JoinColumn,
 } from 'typeorm';
 import { Seeker } from '../../seekers/entities/seeker.entity';
+import { Specialization } from '../../specialization/entities/specialization.entity';
 
 export enum EducationLevel {
   HIGH_SCHOOL = 'high_school',
@@ -55,7 +56,7 @@ export class Education {
   @UpdateDateColumn()
   updated_at: Date;
 
-  @ManyToOne(() => Seeker, seeker => seeker.id, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Seeker, seeker => seeker.education, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'seeker_id' })
   seeker: Seeker;
 

@@ -1,5 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, Index, JoinColumn } from 'typeorm';
 import { Seeker } from '../../seekers/entities/seeker.entity';
+import { Skill } from '../../skills/entities/skill.entity';
 // import { Skill } from './skill.entity';
 
 @Entity('seeker_skills')
